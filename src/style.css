@@ -207,19 +207,13 @@ body {
 }
 
 /* Force absolute exclusion of native pointers on all semantic elements */
-html,
-body,
 a,
 button,
-input,
 [role="button"],
-.tile,
 .clickable,
 .view-more-badge,
-.unified-close-btn,
-*::before,
-*::after {
-  cursor: none !important;
+.unified-close-btn {
+  cursor: pointer;
 }
 
 /* ── BENTO GRID CONTAINER ────────────────────── */

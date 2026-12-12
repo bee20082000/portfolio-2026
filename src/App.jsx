@@ -1,7 +1,6 @@
 import { useState, useEffect, startTransition, Suspense, lazy } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Cursor from './components/ui/Cursor'
 import HomeGrid from './components/home/HomeGrid'
 import LoadingScreen from './components/ui/LoadingScreen'
 import MobileBlocker from './components/layout/MobileBlocker'
@@ -134,7 +133,6 @@ export default function App() {
           onDone={()   => setScreenUnmounted(true)}
         />
       )}
-      <Cursor key="cursor-v2" />
 
       <div
         className={`${styles['page-wrapper']} ${loaded ? styles['page-visible'] : styles['page-hidden']}`}

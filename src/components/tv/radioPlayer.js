@@ -1,24 +1,24 @@
 export const RADIO_TRACKS = [
   {
-    id: 'promise',
+    id: 'javajive',
     freq: '88.5 FM',
     dialPos: 0.14,
-    title: 'The Promise of the World',
-    src: '/asset/audio/the_promise_of_the_world.mp3',
+    title: 'Java Jive',
+    src: '/asset/audio/javajife.mp3',
   },
   {
-    id: 'opalite',
+    id: 'sweettalkingguy',
     freq: '96.4 FM',
     dialPos: 0.52,
-    title: 'Opalite',
-    src: '/asset/audio/Taylor-Swift-Opalite-Lyric-Video.mp3',
+    title: 'Sweet Talking Guy',
+    src: '/asset/audio/SweetTalkingGuy.mp3',
   },
   {
-    id: 'highway',
+    id: 'tuxedojunction',
     freq: '104.9 FM',
     dialPos: 0.86,
-    title: 'Highway to Hell',
-    src: '/asset/audio/highway_to_hell.mp3',
+    title: 'Tuxedo Junction',
+    src: '/asset/audio/tuxedojunction.mp3',
   },
 ];
 
@@ -36,9 +36,12 @@ class RetroRadioPlayer {
     const el = new Audio();
     el.preload = 'none';
     el.volume = 0.42;
+    el.loop = RADIO_TRACKS.length === 1;
     el.src = RADIO_TRACKS[this.trackIndex].src;
     el.addEventListener('ended', () => {
-      this.next(true);
+      if (RADIO_TRACKS.length > 1) {
+        this.next(true);
+      }
     });
     el.addEventListener('pause', () => {
       if (this.isPlaying && !el.ended) {
@@ -74,6 +77,16 @@ class RetroRadioPlayer {
     this.listeners.add(fn);
     fn(this.getState());
     return () => this.listeners.delete(fn);
+  }
+
+  play() {
+    const el = this._ensureAudio();
+    if (!el) return;
+    el.muted = this.muted;
+    el.play().then(() => {
+      this.isPlaying = true;
+      this._emit();
+    }).catch(() => {});
   }
 
   toggle() {

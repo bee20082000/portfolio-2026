@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import gsap from 'gsap'
+import { radioPlayer } from '../tv/radioPlayer'
 import styles from './LoadingScreen.module.css'
 
 /**
@@ -43,6 +44,9 @@ export default function LoadingScreen({ onReveal, onDone }) {
   const handleEnter = useCallback(() => {
     if (hasEnteredRef.current || !overlayRef.current) return
     hasEnteredRef.current = true
+
+    // Start javajife.mp3 directly inside the user click/keydown gesture so browsers never block autoplay
+    radioPlayer.play()
 
     if (onRevealRef.current) onRevealRef.current()
 
