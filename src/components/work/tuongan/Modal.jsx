@@ -4,15 +4,15 @@ import { audioManager } from '../../../utils/audio';
 import WorkModalLayout from '../shared/WorkModalLayout';
 
 const scrollingImages = [
-  '/asset/images/Tuong-an/21-context/2-Ha-bang.jpg',
-  '/asset/images/Tuong-an/21-context/21-Phung-tai-loc.jpg',
-  '/asset/images/Tuong-an/21-context/3-Giang-gia-dinh.jpg',
-  '/asset/images/Tuong-an/21-context/4-Tuyet-tai-loc.jpg',
-  '/asset/images/Tuong-an/21-context/5-Hien-su-nghiep.jpg',
-  '/asset/images/Tuong-an/21-context/6-Hien-suc-khoe.jpg',
-  '/asset/images/Tuong-an/21-context/7-Phuong-tai-loc.jpg',
-  '/asset/images/Tuong-an/21-context/8-rita-gia-dinh.jpg',
-  '/asset/images/Tuong-an/21-context/9-Huyen-su-nghiep.jpg',
+  '/asset/images/Tuong-an/21-context/2-Ha-bang.webp',
+  '/asset/images/Tuong-an/21-context/21-Phung-tai-loc.webp',
+  '/asset/images/Tuong-an/21-context/3-Giang-gia-dinh.webp',
+  '/asset/images/Tuong-an/21-context/4-Tuyet-tai-loc.webp',
+  '/asset/images/Tuong-an/21-context/5-Hien-su-nghiep.webp',
+  '/asset/images/Tuong-an/21-context/6-Hien-suc-khoe.webp',
+  '/asset/images/Tuong-an/21-context/7-Phuong-tai-loc.webp',
+  '/asset/images/Tuong-an/21-context/8-rita-gia-dinh.webp',
+  '/asset/images/Tuong-an/21-context/9-Huyen-su-nghiep.webp',
 ]
 
 const data = {
@@ -44,9 +44,9 @@ export default function TuonganModal() {
   const phoneImageRef = useRef(null);
 
   const phoneImages = [
-    '/asset/images/Tuong-an/Phone/phone-1.png',
-    '/asset/images/Tuong-an/Phone/phone-2.png',
-    '/asset/images/Tuong-an/Phone/phone-3.png'
+    '/asset/images/Tuong-an/Phone/phone-1.webp',
+    '/asset/images/Tuong-an/Phone/phone-2.webp',
+    '/asset/images/Tuong-an/Phone/phone-3.webp'
   ];
 
   // GSAP Hover Pipeline: Animates the container coordinates smoothly
@@ -91,7 +91,7 @@ export default function TuonganModal() {
       {/* Hero Visual */}
       <div style={cell(12)}>
         <img
-          src={img('Billboard.jpg')}
+          src={img('Billboard.webp')}
           alt="Main Hero Key Visual"
           loading="lazy"
           decoding="async"

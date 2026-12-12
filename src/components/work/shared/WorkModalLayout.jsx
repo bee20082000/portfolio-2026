@@ -1,9 +1,29 @@
-import { Children, cloneElement, isValidElement, useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import { Children, cloneElement, isValidElement, useRef, useState, useCallback } from 'react';
+import ImageLightbox from './ImageLightbox';
+import './WorkModalLayout.css';
 
 export default function WorkModalLayout({ data, customPills, children }) {
   const containerRef = useRef(null);
+  const gridRef = useRef(null);
+  const [lightboxImages, setLightboxImages] = useState([]);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const handleGridClick = useCallback((e) => {
+    const clickedImg = e.target.closest('img');
+    if (!clickedImg || !gridRef.current) return;
+    const allImgs = Array.from(gridRef.current.querySelectorAll('img')).filter(
+      (imgEl) => imgEl.getAttribute('src')
+    );
+    const idx = allImgs.indexOf(clickedImg);
+    if (idx === -1) return;
+    setLightboxImages(
+      allImgs.map((imgEl) => ({
+        src: imgEl.getAttribute('src'),
+        alt: imgEl.getAttribute('alt') || imgEl.getAttribute('title') || data.title,
+      }))
+    );
+    setLightboxIndex(idx);
+  }, [data.title]);
 
   const pills = customPills || [
     {
@@ -57,38 +77,6 @@ export default function WorkModalLayout({ data, customPills, children }) {
   const contextText = data.challenge;
   const approachText = data.strategy1;
 
-  // GSAP animation triggers automatically when this content mounts
-  useGSAP(() => {
-    const tl = gsap.timeline();
-
-    // 1. Title slides up quickly and snappily
-    tl.fromTo('.work-modal-title',
-      { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: 'power4.out' }
-    );
-
-    // 2. Pills pop in fast
-    tl.fromTo('.work-modal-pills > div',
-      { scale: 0.8, opacity: 0, y: 10 },
-      { scale: 1, opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: 'back.out(1.5)' },
-      "-=0.4"
-    );
-
-    // 3. Text content slides up snappily
-    tl.fromTo(['.work-modal-challenge', '.work-modal-approach'],
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power4.out' },
-      "-=0.4"
-    );
-
-    // 4. Bento items slide in tightly after text
-    tl.fromTo('.modal-bento-item',
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, stagger: 0.04, ease: 'power4.out', force3D: true },
-      "-=0.35"
-    );
-  }, { scope: containerRef });
-
   // Process children to inject the dynamic border radius span variable and animation class
   const enhancedChildren = Children.map(children, (child) => {
     if (!isValidElement(child)) return child;
@@ -114,7 +102,9 @@ export default function WorkModalLayout({ data, customPills, children }) {
   return (
     <div
       ref={containerRef}
+      className="work-modal-root"
       style={{
+        '--project-accent': data.accent || '#FFD269',
         margin: '0 auto',
         color: 'var(--text, #111111)',
         display: 'flex',
@@ -126,88 +116,6 @@ export default function WorkModalLayout({ data, customPills, children }) {
         padding: '0 24px 40px 24px',
       }}
     >
-      <style>{`
-        .work-modal-grid {
-          width: 100%;
-          max-width: 87.5rem;
-          display: grid;
-          grid-template-columns: repeat(12, 1fr);
-          grid-auto-flow: row dense;
-          align-items: start;
-          /* UNIFIED GAP: Edit this value to change the spacing between all modal photos globally */
-          gap: 8px;
-          margin: 0 auto;
-        }
-
-        .work-modal-header {
-          display: grid;
-          grid-template-columns: repeat(12, 1fr);
-          column-gap: 24px;
-          row-gap: 24px;
-          align-items: start;
-        }
-
-        .work-modal-challenge {
-          grid-column: 7 / -1;
-        }
-
-        .work-modal-title {
-          grid-column: 1 / 6;
-        }
-
-        .work-modal-pills {
-          grid-column: 1 / -1;
-          margin-top: -1em;
-          margin-bottom: 20vh
-        }
-
-        .work-modal-approach {
-          grid-column: 7 / -1;
-        }
-
-        @media (max-width: 0px) {
-          .work-modal-grid {
-            grid-template-columns: 1fr !important;
-            gap: 8px 0 !important;
-            display: grid !important;
-          }
-          .work-modal-header {
-            grid-template-columns: 1fr !important;
-            row-gap: 24px !important;
-          }
-          .work-modal-title {
-            grid-column: 1 / -1 !important;
-          }
-          .work-modal-challenge {
-            grid-column: 1 / -1 !important;
-          }
-          .work-modal-pills {
-            grid-column: 1 / -1 !important;
-          }
-          .work-modal-approach {
-            grid-column: 1 / -1 !important;
-          }
-        }
-
-        .work-modal-bento-item {
-          overflow: hidden !important;
-          isolation: isolate;
-          transform: translateZ(0);
-        }
-
-        /* ── Unified body text used inside the bento grid ── */
-        .work-modal-body-text {
-          color: var(--text, #111111);
-          font-size: 1rem;
-          line-height: 1.2;
-          margin: 20px 0;
-          font-weight: 400;
-          letter-spacing: 0em;
-          text-align: justify;
-          hyphens: auto;
-        }
-      `}</style>
-
       {/* --- HEADER SECTION — 12-col grid --- */}
       <div
         className="modal-animate-el work-modal-header"
@@ -275,15 +183,41 @@ export default function WorkModalLayout({ data, customPills, children }) {
             <div style={bodyTextStyle}>{approachText}</div>
           )}
         </div>
+
+        {/* Retro Comic Stacked Credits (shown only in Retro/TV Mode, hidden in Minimal View) */}
+        <div className="work-modal-comic-credits">
+          <div className="comic-credit-item">
+            <span className="comic-credit-label">Type</span>
+            <span className="comic-credit-value">{(data.category || 'Creative Project').toUpperCase()}</span>
+          </div>
+          <div className="comic-credit-item">
+            <span className="comic-credit-label">Role</span>
+            <span className="comic-credit-value">{(data.role || 'Art Director, Designer').toUpperCase()}</span>
+          </div>
+          {data.timeline && (
+            <div className="comic-credit-item">
+              <span className="comic-credit-label">Completed</span>
+              <span className="comic-credit-value">{data.timeline}</span>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* --- GRID CONTAINER --- */}
-      <div className="work-modal-grid">
+      <div className="work-modal-grid" ref={gridRef} onClick={handleGridClick}>
         {enhancedChildren}
 
         {/* Spacer to absorb parent padding with generous easing room at the bottom */}
         <div style={{ gridColumn: 'span 12', height: '10px' }}></div>
       </div>
+
+      {/* Smooth Lightbox for modal images */}
+      <ImageLightbox
+        images={lightboxImages}
+        activeIndex={lightboxIndex}
+        onChangeIndex={setLightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+      />
     </div>
   );
 }

@@ -98,6 +98,29 @@
   transform: scale(1.08) !important;
 }
 
+/* ── Retro 80s Game Button Styling When Inside TV / 3D Mode Modal ────────── */
+:global([data-tv-modal="true"]) .unified-close-btn {
+  padding: 10px 20px;
+  border-radius: 3px;
+  background: rgba(9, 13, 24, 0.86);
+  border: 1.5px solid #E4CB84;
+  color: #E4CB84;
+  font-family: 'Dela Gothic One', sans-serif !important;
+  font-weight: 400;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(4, 7, 15, 0.95);
+}
+
+:global([data-tv-modal="true"]) .unified-close-btn:hover {
+  background: #E4CB84;
+  border-color: #E4CB84;
+  color: #090B12;
+  transform: translateY(-2px) !important;
+  box-shadow: 4px 4px 0 rgba(4, 7, 15, 0.95);
+}
+
 :global(.blog-close) .unified-close-btn:active {
   transform: scale(0.92) !important;
 }

@@ -1,86 +1,124 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import gsap from 'gsap'
 import styles from './LoadingScreen.module.css'
 
+/**
+ * Lightweight transparent standby HUD sitting directly over the unified Act 1 3D scene:
+ *  - While loading: the 3D 80s room is dim & dark, the TV is pitch-black with no text,
+ *    and the 3D POV cigarette is held unlit in the bottom-right foreground.
+ *  - Clicking "▶ TURN ON THE TV" fades this HUD away, glitches the TV screen to life,
+ *    powers on the room lights, and ignites the 3D POV cigarette right in Act 1!
+ */
 export default function LoadingScreen({ onReveal, onDone }) {
   const overlayRef = useRef(null)
-  const counterRef = useRef(null)
-  
+  const uiRef = useRef(null)
+  const hasEnteredRef = useRef(false)
+
+  const [percent, setPercent] = useState(0)
+  const [isReady, setIsReady] = useState(false)
+
   const onRevealRef = useRef(onReveal)
   const onDoneRef = useRef(onDone)
 
-  // Keep callbacks current
   useEffect(() => { onRevealRef.current = onReveal }, [onReveal])
   useEffect(() => { onDoneRef.current = onDone }, [onDone])
 
-  // Block pointer-events while loading
   useEffect(() => {
-    document.body.style.pointerEvents = 'none'
-    return () => { document.body.style.pointerEvents = '' }
+    const counter = { val: 0 }
+    const tween = gsap.to(counter, {
+      val: 100,
+      duration: 1.05,
+      ease: 'steps(20)',
+      onUpdate: () => {
+        setPercent(Math.round(counter.val))
+      },
+      onComplete: () => {
+        setPercent(100)
+        setIsReady(true)
+      },
+    })
+    return () => tween.kill()
   }, [])
 
-  useEffect(() => {
-    if (!overlayRef.current) return
-    
-    gsap.set(overlayRef.current, { clipPath: 'circle(150% at 50% 50%)' })
-    
-    const counter = { val: 1 }
-    
+  const handleEnter = useCallback(() => {
+    if (hasEnteredRef.current || !overlayRef.current) return
+    hasEnteredRef.current = true
+
+    if (onRevealRef.current) onRevealRef.current()
+
     const tl = gsap.timeline({
       onComplete: () => {
-        document.body.style.pointerEvents = ''
-      }
+        if (onDoneRef.current) onDoneRef.current()
+      },
     })
 
-    // 1. Count from 1 to 100 quickly but smoothly
-    tl.to(counter, {
-      val: 100,
-      duration: 0.5,
-      ease: 'power2.out',
-      onUpdate: () => {
-        if (counterRef.current) {
-          counterRef.current.innerText = Math.round(counter.val)
-        }
-      }
-    })
+    if (uiRef.current) {
+      tl.to(uiRef.current, {
+        opacity: 0,
+        y: 12,
+        duration: 0.2,
+        ease: 'power2.in',
+        force3D: true,
+      }, 0)
+    }
 
-    // 2. Unified reveal transition sequence
-    tl.addLabel('reveal')
-
-    // Call onReveal instantly so background grid starts preparing
-    tl.call(() => {
-      if (onRevealRef.current) onRevealRef.current()
-    }, null, 'reveal')
-
-    // Fade and scale down the counter number
-    tl.to(counterRef.current, {
-      scale: 0.5,
-      opacity: 0,
-      duration: 0.3,
-      ease: 'power2.in'
-    }, 'reveal')
-
-    // Iris wipe the black background
     tl.to(overlayRef.current, {
-      clipPath: 'circle(0% at 50% 50%)',
-      duration: 0.7,
-      ease: 'power3.inOut'
-    }, 'reveal')
-
-    // Trigger the hero text burst 0.2s into the wipe, creating a layered, fluid overlap
-    tl.call(() => {
-      if (onDoneRef.current) onDoneRef.current()
-    }, null, 'reveal+=0.2')
-
-    return () => tl.kill()
+      opacity: 0,
+      duration: 0.42,
+      ease: 'power2.inOut',
+      force3D: true,
+    }, 0.06)
   }, [])
+
+  useEffect(() => {
+    if (!isReady) return
+    const onKey = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        handleEnter()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isReady, handleEnter])
 
   return (
     <div className={styles['loading-overlay']} ref={overlayRef}>
-      <div className={styles['loading-inner']}>
-        <div className={styles['counter-container']}>
-          <span ref={counterRef} className={styles['counter-number']}>1</span>
-        </div>
+      <div className={styles['loading-grain']} aria-hidden="true" />
+      <div className={styles['loading-scanlines']} aria-hidden="true" />
+      <div className={styles['loading-vignette']} aria-hidden="true" />
+
+      <div className={styles['crt-osd-top']} aria-hidden="true">
+        <span className={styles['osd-rec']}>
+          <i className={styles['osd-dot']} />
+          {isReady ? 'STANDBY · TV OFF' : 'STANDBY · LOADING'}
+        </span>
+        <span className={styles['osd-ch']}>HUY-TV · 1986</span>
+      </div>
+
+      <div className={styles['bottom-hud']} ref={uiRef}>
+        {!isReady ? (
+          <div className={styles['ember-loader']}>
+            <div className={styles['ember-track']}>
+              <div
+                className={styles['ember-fill']}
+                style={{ transform: `scaleX(${percent / 100})` }}
+              />
+            </div>
+            <span className={styles['ember-pct']}>{String(percent).padStart(2, '0')}%</span>
+          </div>
+        ) : (
+          <div className={styles['enter-wrap']}>
+            <button
+              type="button"
+              className={styles['enter-btn']}
+              onClick={handleEnter}
+            >
+              ▶ TURN ON THE TV
+            </button>
+            <span className={styles['enter-hint']}>CLICK OR PRESS ENTER</span>
+          </div>
+        )}
       </div>
     </div>
   )

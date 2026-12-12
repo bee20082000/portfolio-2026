@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import WorkModalLayout from '../shared/WorkModalLayout';
+import './BelmonteFont.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -71,12 +72,12 @@ export default function ThuyenXuaFoodModal() {
 
       {/* Hero — man holding gift box */}
       <div style={cell(12)}>
-        <img src={img('mockup-1.jpg')} alt="Thuyen Xua Product" loading="lazy" decoding="async" style={imgStyle} width={2400} height={1792} />
+        <img src={img('mockup-1.webp')} alt="Thuyen Xua Product" loading="lazy" decoding="async" style={imgStyle} width={2400} height={1792} />
       </div>
 
       {/* Two detail shots side by side */}
       <div style={cell(12)}>
-        <img src={img('social.jpg')} alt="Thuyen Xua Photoshoot" loading="lazy" decoding="async" style={imgStyle} width={4500} height={3128} />
+        <img src={img('social.webp')} alt="Thuyen Xua Photoshoot" loading="lazy" decoding="async" style={imgStyle} width={4500} height={3128} />
       </div>
 
       {/* Flowing Parallax Polaroid */}
@@ -100,7 +101,7 @@ export default function ThuyenXuaFoodModal() {
           }}
         >
           <img
-            src={img('polaroid.jpg')}
+            src={img('polaroid.webp')}
             alt="Thuyen Xua Polaroid"
             loading="lazy"
             decoding="async"

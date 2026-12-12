@@ -9,10 +9,10 @@ const data = {
   challenge: 'In preparation for the Year of the Dragon in 2024, NAKIVO intended to develop an appreciation calendar for their staff and partner community. The intention was to produce a distinct piece with the festive spirit of Lunar New Year and the identity of the brand.',
   strategy1: 'As the main layout and calendar designer, I crafted the visual structure, editorial flow, and monthly compositions to create an engaging calendar experience. The project combined layout with character-led storytelling, featuring a playful dragon mascot illustrated by Truc Dang. The result was a playful design that felt celebratory, branded, and uniquely Nakivo.',
   images: [
-    '/asset/images/nakivo/1.jpg',
-    '/asset/images/nakivo/2.jpg',
-    '/asset/images/nakivo/3.jpg',
-    '/asset/images/nakivo/4.jpg'
+    '/asset/images/nakivo/1.webp',
+    '/asset/images/nakivo/2.webp',
+    '/asset/images/nakivo/3.webp',
+    '/asset/images/nakivo/4.webp'
   ],
   accent: '#ffffffff', // Example Nakivo blue
 }

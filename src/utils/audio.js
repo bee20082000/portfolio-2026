@@ -85,9 +85,8 @@ export const audioManager = new AudioManager();
 // Defer AudioContext creation and preloading until the user first interacts with the page.
 if (typeof window !== 'undefined') {
   const triggerPreloadOnInteraction = () => {
-    // Preload standard interaction audio files
+    // Preload active interaction click sound
     audioManager.preload('/asset/audio/denielcz-immersivecontrol-button-click-sound-463065.mp3');
-    audioManager.preload('/asset/audio/oxidvideos-taking-playing-card-522520.mp3');
 
     // Clean up event listeners immediately
     window.removeEventListener('click', triggerPreloadOnInteraction);

@@ -2,7 +2,6 @@ import { useEffect, useRef, useCallback, useState, memo } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import useSmoothScroll from "../../../hooks/useSmoothScroll";
 import "./HeroTile.css";
 import WorkCarousel from "../../work/WorkCarousel";
 import { audioManager } from "../../../utils/audio";
@@ -22,6 +21,32 @@ const HeroTile = memo(function HeroTile({ activeTab, onSelect, bentoClassName, l
 
   const [copiedType, setCopiedType] = useState(null);
   const timeoutRef = useRef(null);
+
+  const handleCharHover = useCallback((e) => {
+    if (!entranceAnimated.current) return;
+    const charEl = e.currentTarget;
+    const randomRot = (Math.random() - 0.5) * 14;
+    gsap.killTweensOf(charEl);
+    gsap.timeline()
+      .to(charEl, {
+        y: -14,
+        scaleX: 0.9,
+        scaleY: 1.14,
+        rotation: randomRot,
+        duration: 0.14,
+        ease: 'power2.out',
+        force3D: true,
+      })
+      .to(charEl, {
+        y: 0,
+        scaleX: 1,
+        scaleY: 1,
+        rotation: 0,
+        duration: 0.55,
+        ease: 'elastic.out(1.15, 0.38)',
+        force3D: true,
+      });
+  }, []);
 
   const animClick = (el) => {
     gsap.timeline()
@@ -93,85 +118,36 @@ const HeroTile = memo(function HeroTile({ activeTab, onSelect, bentoClassName, l
     });
   }, { scope: tileRef });
 
-  // Dynamic ScrollTrigger refresh on content resize
+  // Dynamic ScrollTrigger refresh on content resize (debounced to avoid layout thrashing)
   useEffect(() => {
     const content = scrollRef.current;
     if (!content || activeTab !== 'home') return;
 
-    let rAFId = null;
+    let timeoutId = null;
     const observer = new ResizeObserver(() => {
-      cancelAnimationFrame(rAFId);
-      rAFId = requestAnimationFrame(() => {
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
         ScrollTrigger.refresh();
-      });
+      }, 150);
     });
     observer.observe(content);
 
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(rAFId);
+      if (timeoutId) clearTimeout(timeoutId);
     };
   }, [activeTab]);
 
   // ─── Scroll back to top on "home" pill click ──────────────────────────────
   useEffect(() => {
     const handler = (e) => {
-      if (e.detail === 'home' && activeTab === 'home') {
-        if (localLenisRef.current) {
-          localLenisRef.current.scrollTo(0);
-        } else if (tileRef.current) {
-          tileRef.current.scrollTop = 0;
-        }
+      if (e.detail === 'home' && activeTab === 'home' && tileRef.current) {
+        tileRef.current.scrollTop = 0;
       }
     };
     window.addEventListener('switchTab', handler);
     return () => window.removeEventListener('switchTab', handler);
   }, [activeTab]);
-
-  // ─── Work tile scroll-reveal via IntersectionObserver ─────────────────────
-  useGSAP(() => {
-    const container = tileRef.current;
-    if (!container || activeTab !== 'home') return;
-
-    const tiles = container.querySelectorAll('.tile-case');
-
-    // Set initial off-screen states for un-animated tiles
-    tiles.forEach((tile) => {
-      if (!tile._hasAnimated) {
-        gsap.set(tile, { opacity: 0, y: 100 });
-      }
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const tile = entry.target;
-          if (!tile._hasAnimated) {
-            tile._hasAnimated = true;
-            gsap.fromTo(tile,
-              { opacity: 0, y: 100 },
-              { opacity: 1, y: 0, duration: 1.1, ease: "power3.out", clearProps: "transform,opacity" }
-            );
-            observer.unobserve(tile);
-          }
-        }
-      });
-    }, {
-      root: container,
-      rootMargin: "0px 0px -2% 0px",
-      threshold: 0
-    });
-
-    tiles.forEach((tile) => {
-      if (!tile._hasAnimated) {
-        observer.observe(tile);
-      }
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, { dependencies: [activeTab], scope: tileRef });
 
   // ─── Dynamic Scale & ScrollTrigger Collapse Animation ─────────────────────
   useGSAP(() => {
@@ -373,23 +349,9 @@ const HeroTile = memo(function HeroTile({ activeTab, onSelect, bentoClassName, l
     };
   }, { dependencies: [activeTab, loaded, introReady], scope: tileRef });
 
-  const localLenisRef = useSmoothScroll({
-    wrapperRef: tileRef,
-    contentRef: scrollRef,
-    isLocked: !!activeCase,
-    options: {
-      syncTouch: true,
-      touchMultiplier: 1.5,
-    },
-    onScroll: () => {
-      ScrollTrigger.update();
-    }
-  });
-
-  // Re-sync HeroTile Lenis scroll and refresh ScrollTrigger when modal closes
+  // Refresh ScrollTrigger when modal closes
   useEffect(() => {
-    if (!activeCase && localLenisRef.current) {
-      localLenisRef.current.resize();
+    if (!activeCase) {
       ScrollTrigger.refresh();
     }
   }, [activeCase]);
@@ -423,7 +385,7 @@ const HeroTile = memo(function HeroTile({ activeTab, onSelect, bentoClassName, l
           borderRadius: "0px",
           border: "none",
           outline: "none",
-          overflowY: 'auto'
+          overflowY: activeCase ? 'hidden' : 'auto'
         }}
       >
         <div ref={scrollRef} style={{ width: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -439,15 +401,17 @@ const HeroTile = memo(function HeroTile({ activeTab, onSelect, bentoClassName, l
                 className="hero-name-text"
                 onClick={(e) => {
                   e.preventDefault();
-                  if (localLenisRef.current) {
-                    localLenisRef.current.scrollTo(0, { duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-                  } else if (tileRef.current) {
+                  if (tileRef.current) {
                     tileRef.current.scrollTo({ top: 0, behavior: 'smooth' });
                   }
                 }}
               >
                 {"Hi, I am Huy".split('').map((char, i) => (
-                  <span key={i} className="hero-char">
+                  <span
+                    key={i}
+                    className="hero-char"
+                    onMouseEnter={char === ' ' ? undefined : handleCharHover}
+                  >
                     {char === ' ' ? '\u00A0' : char}
                   </span>
                 ))}
@@ -477,8 +441,9 @@ const HeroTile = memo(function HeroTile({ activeTab, onSelect, bentoClassName, l
                 onClick={(e) => {
                   e.preventDefault();
                   animClick(e.currentTarget);
-                  if (localLenisRef.current) {
-                    localLenisRef.current.scrollTo('#contact-section', { duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+                  const contactEl = tileRef.current?.querySelector('#contact-section');
+                  if (contactEl) {
+                    contactEl.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
               >
@@ -487,6 +452,19 @@ const HeroTile = memo(function HeroTile({ activeTab, onSelect, bentoClassName, l
                   <path className="doodle-path" pathLength="100" d="M15,35 C10,20 25,8 60,5 C95,2 115,15 115,30 C115,45 90,58 60,58 C25,58 5,45 15,25" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                 </svg>
               </a>
+            </div>
+            <div className="hero-topbar-item hero-topbar-tv">
+              <button
+                type="button"
+                className="hero-topbar-tv-btn"
+                onClick={(e) => {
+                  animClick(e.currentTarget);
+                  window.dispatchEvent(new CustomEvent('toggleTVMode', { detail: true }));
+                }}
+              >
+                <span className="tv-btn-dot" aria-hidden="true" />
+                TV Mode
+              </button>
             </div>
           </div>
 
@@ -507,7 +485,7 @@ const HeroTile = memo(function HeroTile({ activeTab, onSelect, bentoClassName, l
 
           {/* ── Section 2: Work carousel ── */}
           <div className="hero-work-section">
-            <WorkCarousel onSelect={onSelect} />
+            <WorkCarousel onSelect={onSelect} isPaused={!!activeCase || activeTab !== 'home'} />
           </div>
 
           {/* Bottom Contact Section */}

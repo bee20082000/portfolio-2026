@@ -11,15 +11,6 @@
   font-display: swap;
 }
 
-/* ── CUSTOM FONTS: belmonte ballpoint ────────────────────── */
-@font-face {
-  font-family: 'Belmonte Ballpoint';
-  src: url('./assets/fonts/Belmonte-Ballpoint-Cursive.Br-BZhnd.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* ── CUSTOM FONTS: MARONI TRIAL ───────────────── */
 @font-face {
   font-family: 'Maroni Trial';
@@ -440,7 +431,7 @@ input,
 
 .tile-hero {
   position: relative !important;
-  overflow: hidden !important;
+  overflow-x: hidden !important;
 }
 
 

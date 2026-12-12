@@ -7,8 +7,68 @@ import {
 } from 'react';
 import styles from './WorkCarousel.module.css';
 
-/* ─── ALL 13 PROJECTS (NAKIVO ENLARGED TO SPAN-7 WIDE) ────────── */
+/* ─── ALL 17 PROJECTS (4 NEW + 13 EXISTING, BALANCED 12-COL ROWS) ────────── */
 export const WORKS = [
+  {
+    id: 'maggi',
+    name: 'Maggi',
+    cover: null,
+    placeholderBg: 'linear-gradient(135deg, #FFD100 0%, #E60012 100%)',
+    placeholderColor: '#FFFFFF',
+    category: 'Key Visual, Campaign',
+    year: '2026',
+    tagBg: '#FFD100',
+    tagColor: '#111111',
+    yearBg: '#FF5C5C',
+    yearColor: '#FFFFFF',
+    spanClass: 'span-7',
+    aspectClass: 'aspect-wide',
+  },
+  {
+    id: 'nescafe_ice_roast',
+    name: 'Nescafé Ice Roast',
+    cover: null,
+    placeholderBg: 'linear-gradient(135deg, #0EA5E9 0%, #0F172A 100%)',
+    placeholderColor: '#FFFFFF',
+    category: 'Key Visual, Packaging',
+    year: '2026',
+    tagBg: '#7DD3FC',
+    tagColor: '#0C4A6E',
+    yearBg: '#A0FF81',
+    yearColor: '#111111',
+    spanClass: 'span-5',
+    aspectClass: 'aspect-tall',
+  },
+  {
+    id: 'nutifood',
+    name: 'Nutifood',
+    cover: null,
+    placeholderBg: 'linear-gradient(135deg, #00A859 0%, #064E3B 100%)',
+    placeholderColor: '#FFFFFF',
+    category: 'Branding, Campaign',
+    year: '2026',
+    tagBg: '#A0FF81',
+    tagColor: '#111111',
+    yearBg: '#FDE047',
+    yearColor: '#111111',
+    spanClass: 'span-6',
+    aspectClass: 'aspect-standard',
+  },
+  {
+    id: 'mitsubishi',
+    name: 'Mitsubishi',
+    cover: null,
+    placeholderBg: 'linear-gradient(135deg, #CC0000 0%, #18181B 100%)',
+    placeholderColor: '#FFFFFF',
+    category: 'Key Visual, Automotive',
+    year: '2026',
+    tagBg: '#FF6B6B',
+    tagColor: '#FFFFFF',
+    yearBg: '#F39BFF',
+    yearColor: '#111111',
+    spanClass: 'span-6',
+    aspectClass: 'aspect-standard',
+  },
   {
     id: 'moe',
     name: 'Gori Coffee',
@@ -16,6 +76,10 @@ export const WORKS = [
     poster: '/asset/images/Moe-Cafe/cover.poster.webp',
     category: 'Packaging, Branding',
     year: '2024',
+    tagBg: '#FDE047',
+    tagColor: '#111111',
+    yearBg: '#F39BFF',
+    yearColor: '#111111',
     spanClass: 'span-7',
     aspectClass: 'aspect-wide',
   },
@@ -26,6 +90,10 @@ export const WORKS = [
     poster: '/asset/images/chivas/chivas-cover.poster.webp',
     category: 'Catalog, 3D Mockup',
     year: '2024',
+    tagBg: '#FFB74D',
+    tagColor: '#111111',
+    yearBg: '#84D9FF',
+    yearColor: '#111111',
     spanClass: 'span-5',
     aspectClass: 'aspect-tall',
   },
@@ -35,6 +103,10 @@ export const WORKS = [
     cover: '/asset/images/axon-active/TDC/cover.webp',
     category: 'Wayfinding & Signage',
     year: '2024',
+    tagBg: '#84D9FF',
+    tagColor: '#111111',
+    yearBg: '#A0FF81',
+    yearColor: '#111111',
     spanClass: 'span-12',
     aspectClass: 'aspect-hero',
   },
@@ -45,6 +117,10 @@ export const WORKS = [
     poster: '/asset/images/icoffee/cover.poster.webp',
     category: 'Social Campaign, Branding',
     year: '2025',
+    tagBg: '#F39BFF',
+    tagColor: '#111111',
+    yearBg: '#FDE047',
+    yearColor: '#111111',
     spanClass: 'span-6',
     aspectClass: 'aspect-standard',
   },
@@ -55,6 +131,10 @@ export const WORKS = [
     poster: '/asset/images/suzuki/web/cover.poster.webp',
     category: 'Social Campaign, Key Visual',
     year: '2024',
+    tagBg: '#60A5FA',
+    tagColor: '#FFFFFF',
+    yearBg: '#FF70A6',
+    yearColor: '#FFFFFF',
     spanClass: 'span-6',
     aspectClass: 'aspect-standard',
   },
@@ -65,6 +145,10 @@ export const WORKS = [
     poster: '/asset/images/Panasonic/cover.poster.webp',
     category: 'Key Visual, Advertising',
     year: '2023',
+    tagBg: '#A0FF81',
+    tagColor: '#111111',
+    yearBg: '#84D9FF',
+    yearColor: '#111111',
     spanClass: 'span-8',
     aspectClass: 'aspect-wide',
   },
@@ -74,6 +158,10 @@ export const WORKS = [
     cover: '/asset/images/Lipton/tet/Mockup.webp',
     category: 'Packaging, Key Visual',
     year: '2024',
+    tagBg: '#FF8A5B',
+    tagColor: '#FFFFFF',
+    yearBg: '#FDE047',
+    yearColor: '#111111',
     spanClass: 'span-4',
     aspectClass: 'aspect-tall',
   },
@@ -83,6 +171,10 @@ export const WORKS = [
     cover: '/asset/images/Thuyen-xua/cover-1.webp',
     category: 'Branding, Packaging',
     year: '2024',
+    tagBg: '#FF6B8B',
+    tagColor: '#FFFFFF',
+    yearBg: '#FFE066',
+    yearColor: '#111111',
     spanClass: 'span-12',
     aspectClass: 'aspect-hero',
   },
@@ -93,7 +185,11 @@ export const WORKS = [
     poster: '/asset/images/nakivo/cover.poster.webp',
     category: 'Calendar Design, Print',
     year: '2023',
-    spanClass: 'span-7', // Made bigger as requested
+    tagBg: '#C084FC',
+    tagColor: '#FFFFFF',
+    yearBg: '#A0FF81',
+    yearColor: '#111111',
+    spanClass: 'span-7',
     aspectClass: 'aspect-wide',
   },
   {
@@ -102,6 +198,10 @@ export const WORKS = [
     cover: '/asset/images/Nam-Dinh-Vu/Cong/JPEG/Cong.webp',
     category: 'Visual Concept, Spatial',
     year: '2023',
+    tagBg: '#5EEAD4',
+    tagColor: '#111111',
+    yearBg: '#F39BFF',
+    yearColor: '#111111',
     spanClass: 'span-5',
     aspectClass: 'aspect-wide',
   },
@@ -112,6 +212,10 @@ export const WORKS = [
     poster: '/asset/images/Lipton/summer/Lipton_logo_in_tropical_scene_202605232158.poster.webp',
     category: 'Key Visual, TVC Concept',
     year: '2025',
+    tagBg: '#FF9F1C',
+    tagColor: '#111111',
+    yearBg: '#7DD3FC',
+    yearColor: '#111111',
     spanClass: 'span-6',
     aspectClass: 'aspect-standard',
   },
@@ -121,6 +225,10 @@ export const WORKS = [
     cover: '/asset/images/Tuong-an/tuong-an-cover.webp',
     category: 'Social Content, Graphic Design',
     year: '2023',
+    tagBg: '#FACC15',
+    tagColor: '#111111',
+    yearBg: '#FB7185',
+    yearColor: '#FFFFFF',
     spanClass: 'span-6',
     aspectClass: 'aspect-standard',
   },
@@ -130,16 +238,21 @@ export const WORKS = [
     cover: '/asset/images/santen/cover.webp',
     category: 'Social Campaign, Motion',
     year: '2024',
+    tagBg: '#2DD4BF',
+    tagColor: '#111111',
+    yearBg: '#F39BFF',
+    yearColor: '#111111',
     spanClass: 'span-12',
     aspectClass: 'aspect-hero',
   },
 ];
 
 /* ─── PERFORMANT MEDIA COVER (NO ZOOM, LAZY MOUNT & PLAYBACK) ─── */
-const CardCoverMedia = memo(({ work }) => {
+const CardCoverMedia = memo(({ work, isPriority, isPaused }) => {
   const videoRef = useRef(null);
   const containerRef = useRef(null);
-  const isVideo = work.cover.endsWith('.mp4');
+  const isVisibleRef = useRef(false);
+  const isVideo = typeof work.cover === 'string' && work.cover.endsWith('.mp4');
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   // 1. Defer video src mounting until card is near viewport (250px margin)
@@ -161,14 +274,15 @@ const CardCoverMedia = memo(({ work }) => {
     return () => loadObserver.disconnect();
   }, [isVideo]);
 
-  // 2. Play video when visible, pause when scrolled away
+  // 2. Play video when visible & not paused by modal/about overlay, pause otherwise
   useEffect(() => {
     if (!isVideo || !shouldLoadVideo || !videoRef.current || !containerRef.current) return;
     const videoEl = videoRef.current;
 
     const playObserver = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting && !isPaused) {
           videoEl.play().catch(() => {});
         } else {
           videoEl.pause();
@@ -182,7 +296,34 @@ const CardCoverMedia = memo(({ work }) => {
       playObserver.disconnect();
       videoEl.pause();
     };
-  }, [isVideo, shouldLoadVideo]);
+  }, [isVideo, shouldLoadVideo, isPaused]);
+
+  // Immediately pause/resume when modal or About tab opens/closes
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    if (isPaused) {
+      videoEl.pause();
+    } else if (isVisibleRef.current) {
+      videoEl.play().catch(() => {});
+    }
+  }, [isPaused]);
+
+  // Brand-styled editorial placeholder while cover assets are pending
+  if (!work.cover) {
+    return (
+      <div
+        className={styles['placeholder-cover']}
+        style={{
+          background: work.placeholderBg || 'linear-gradient(135deg, #27272A 0%, #111111 100%)',
+          color: work.placeholderColor || '#FFFFFF',
+        }}
+      >
+        <span className={styles['placeholder-title']}>{work.name}</span>
+        <span className={styles['placeholder-badge']}>New Project · Assets Ready to Add</span>
+      </div>
+    );
+  }
 
   return isVideo ? (
     <div ref={containerRef} style={{ width: '100%', height: '100%', position: 'relative' }}>
@@ -190,7 +331,8 @@ const CardCoverMedia = memo(({ work }) => {
       <img
         src={work.poster}
         alt={work.name}
-        loading="lazy"
+        loading={isPriority ? 'eager' : 'lazy'}
+        fetchPriority={isPriority ? 'high' : undefined}
         decoding="async"
         className={styles['cover-media']}
         style={{
@@ -217,7 +359,8 @@ const CardCoverMedia = memo(({ work }) => {
     <img
       src={work.cover}
       alt={work.name}
-      loading="lazy"
+      loading={isPriority ? 'eager' : 'lazy'}
+      fetchPriority={isPriority ? 'high' : undefined}
       decoding="async"
       width="1200"
       height="800"
@@ -228,8 +371,8 @@ const CardCoverMedia = memo(({ work }) => {
 
 CardCoverMedia.displayName = 'CardCoverMedia';
 
-/* ─── INDIVIDUAL WORK CARD (HOVER: JUST BIG MIDDLE TITLE) ───── */
-const WorkGridCard = memo(({ work, onClick }) => {
+/* ─── INDIVIDUAL WORK CARD (SURFACE METADATA + BIG MIDDLE TITLE ON HOVER) ───── */
+const WorkGridCard = memo(({ work, isPriority, isPaused, onClick }) => {
   return (
     <div
       className={`tile-case work-card ${styles['card-item']} ${styles[work.spanClass]} ${styles[work.aspectClass]}`}
@@ -246,10 +389,10 @@ const WorkGridCard = memo(({ work, onClick }) => {
     >
       {/* Big Media Cover */}
       <div className={styles['media-wrap']}>
-        <CardCoverMedia work={work} />
+        <CardCoverMedia work={work} isPriority={isPriority} isPaused={isPaused} />
       </div>
 
-      {/* Hover Overlay: Just a big middle title */}
+      {/* Hover Overlay: Project name only */}
       <div className={styles['card-overlay']}>
         <h3 className={styles['card-title']}>{work.name}</h3>
       </div>
@@ -260,7 +403,7 @@ const WorkGridCard = memo(({ work, onClick }) => {
 WorkGridCard.displayName = 'WorkGridCard';
 
 /* ─── MAIN WORK GRID COMPONENT (SCROLLING DOWN) ────────────── */
-const WorkCarousel = forwardRef(({ onSelect, className, style, id }, ref) => {
+const WorkCarousel = forwardRef(({ onSelect, isPaused = false, className, style, id }, ref) => {
   const containerRef = useRef(null);
 
   const handleCardClick = (workId) => {
@@ -280,10 +423,12 @@ const WorkCarousel = forwardRef(({ onSelect, className, style, id }, ref) => {
     >
       {/* Asymmetrical 12-Column Grid */}
       <div className={styles['work-grid']}>
-        {WORKS.map((work) => (
+        {WORKS.map((work, index) => (
           <WorkGridCard
             key={work.id}
             work={work}
+            isPriority={index < 2}
+            isPaused={isPaused}
             onClick={handleCardClick}
           />
         ))}

@@ -33,7 +33,7 @@ export default function PanasonicThoDienModal() {
         overflow: 'hidden',
       }}>
         <img
-          src={img('SAIGON_SAIGON_7.jpg')} style={{
+          src={img('SAIGON_SAIGON_7.webp')} style={{
             width: '100%',
             height: 'auto',
             display: 'block'
@@ -64,7 +64,7 @@ export default function PanasonicThoDienModal() {
         overflow: 'hidden',
       }}>
         <img
-          src={img('SAIGON_ANKHANH_7.jpg')} style={{
+          src={img('SAIGON_ANKHANH_7.webp')} style={{
             width: '100%',
             height: 'auto',
             display: 'block'

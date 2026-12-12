@@ -58,6 +58,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('gsap') || id.includes('@gsap')) return 'vendor-gsap'
+          if (id.includes('three')) return 'vendor-three'
           if (id.includes('lenis')) return 'vendor-lenis'
         },
       },

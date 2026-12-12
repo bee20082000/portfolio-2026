@@ -37,7 +37,7 @@ export default function LiptonTet2024Modal() {
 
       <div style={cellStyle(12)}>
         <img
-          src={img('Scene-13.jpg')}
+          src={img('Scene-13.webp')}
           alt="Lipton Tet Cover"
           loading="lazy" decoding="async"
           style={{ width: '100%', height: '100%', minHeight: '400px', objectFit: 'cover', display: 'block' }}
@@ -45,7 +45,7 @@ export default function LiptonTet2024Modal() {
       </div>
       <div style={cellStyle(12)}>
         <img
-          src={img('Scene-14.jpg')}
+          src={img('Scene-14.webp')}
           alt="Lipton Tet Cover"
           loading="lazy" decoding="async"
           style={{ width: '100%', height: '100%', minHeight: '400px', objectFit: 'cover', display: 'block' }}

@@ -29,7 +29,7 @@ export default function LiptonModal() {
       {/* Hero — summer KV video */}
       <div style={cellStyle(12)}>
         <img
-          src={img('summer/KV.jpeg')}
+          src={img('summer/KV.webp')}
           title="Lipton - KV"
           loading="lazy" decoding="async"
           style={imgStyle}
@@ -39,7 +39,7 @@ export default function LiptonModal() {
       {/* Vespa lifestyle photo */}
       <div style={cellStyle(4)}>
         <img
-          src={img('Man_laughing_with_friends_Vespa_202605231759.jpeg')}
+          src={img('Man_laughing_with_friends_Vespa_202605231759.webp')}
           alt="Lipton Summer Campaign Vespa Scene"
           loading="lazy" decoding="async"
           style={imgStyle}

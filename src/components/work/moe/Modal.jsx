@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import WorkModalLayout from '../shared/WorkModalLayout';
 import ModalVideo from '../shared/ModalVideo';
 
@@ -37,12 +38,24 @@ const cell = (span, extra = {}) => ({
 });
 
 export default function MoeModal() {
+  // Lazy-load Dela Gothic One only when MoeModal opens (avoids render-blocking initial load)
+  useEffect(() => {
+    const id = 'font-dela-gothic-one';
+    if (!document.getElementById(id)) {
+      const link = document.createElement('link');
+      link.id = id;
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap';
+      document.head.appendChild(link);
+    }
+  }, []);
+
   return (
     <WorkModalLayout data={data}>
 
       {/* Gori Logo — full width */}
       <div style={cell(6)}>
-        <img src={img('gori-logo.jpg')} alt="Gori Logo" loading="lazy" decoding="async" style={imgStyle} width={1200} height={1600} />
+        <img src={img('gori-logo.webp')} alt="Gori Logo" loading="lazy" decoding="async" style={imgStyle} width={1200} height={1600} />
       </div>
       {/* Old identity + KV video side by side */}
       <div style={cell(6)}>
@@ -81,7 +94,7 @@ export default function MoeModal() {
 
       {/* Old identity + KV video side by side */}
       <div style={cell(6)}>
-        <img src={img('gori-old-2.jpg')} alt="Gori Old Identity" loading="lazy" decoding="async" style={imgStyle} width={1600} height={1200} />
+        <img src={img('gori-old-2.webp')} alt="Gori Old Identity" loading="lazy" decoding="async" style={imgStyle} width={1600} height={1200} />
         <div style={{
           fontFamily: "Install Rounded",
           position: 'absolute',
@@ -145,12 +158,12 @@ export default function MoeModal() {
 
       {/* Photo 3 — full width */}
       <div style={cell(6)}>
-        <img src={img('photo-3.jpg')} alt="Moe Packaging Photo 3" loading="lazy" decoding="async" style={imgStyle} width={2400} height={1792} />
+        <img src={img('photo-3.webp')} alt="Moe Packaging Photo 3" loading="lazy" decoding="async" style={imgStyle} width={2400} height={1792} />
       </div>
 
       {/* Photo 2 + Photo 1 */}
       <div style={cell(12)}>
-        <img src={img('photo-1.jpg')} alt="Moe Packaging Photo 1" loading="lazy" decoding="async" style={imgStyle} width={1200} height={896} />
+        <img src={img('photo-1.webp')} alt="Moe Packaging Photo 1" loading="lazy" decoding="async" style={imgStyle} width={1200} height={896} />
       </div>
 
 
@@ -216,7 +229,7 @@ export default function MoeModal() {
 
       {/* Photo 4 + Photo 5 */}
       <div style={cell(4)}>
-        <img src={img('photo-4.jpg')} alt="Moe Packaging Photo 4" loading="lazy" decoding="async" style={imgStyle} width={896} height={1200} />
+        <img src={img('photo-4.webp')} alt="Moe Packaging Photo 4" loading="lazy" decoding="async" style={imgStyle} width={896} height={1200} />
       </div>
       <div style={cell(6)}>
         <img src={img('photo-5.webp')} alt="Moe Packaging Photo 5" loading="lazy" decoding="async" style={imgStyle} width={2400} height={1792} />
@@ -227,7 +240,7 @@ export default function MoeModal() {
 
       {/* Moe-2 full width */}
       <div style={cell(12)}>
-        <img src={img('moe-2.jpg')} alt="Moe Interior" loading="lazy" decoding="async" style={imgStyle} width={1200} height={896} />
+        <img src={img('moe-2.webp')} alt="Moe Interior" loading="lazy" decoding="async" style={imgStyle} width={1200} height={896} />
       </div>
 
     </WorkModalLayout>

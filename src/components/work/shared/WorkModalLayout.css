@@ -1,0 +1,209 @@
+.work-modal-grid {
+  width: 100%;
+  max-width: 87.5rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-flow: row dense;
+  align-items: start;
+  gap: 8px;
+  margin: 0 auto;
+}
+
+.work-modal-header {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  row-gap: 24px;
+  align-items: start;
+}
+
+.work-modal-challenge {
+  grid-column: 7 / -1;
+}
+
+.work-modal-title {
+  grid-column: 1 / 6;
+}
+
+.work-modal-pills {
+  grid-column: 1 / -1;
+  margin-top: -1em;
+  margin-bottom: 20vh;
+}
+
+.work-modal-approach {
+  grid-column: 7 / -1;
+}
+
+.work-modal-bento-item {
+  overflow: hidden !important;
+  isolation: isolate;
+  transform: translateZ(0);
+  /* Skip layout/paint of off-screen high-res images during modal intro slide-up */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.work-modal-grid img {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-modal-grid img:hover {
+  transform: scale(1.012);
+}
+
+/* ── Unified body text used inside the bento grid ── */
+.work-modal-body-text {
+  color: var(--text, #111111);
+  font-size: 1rem;
+  line-height: 1.2;
+  margin: 20px 0;
+  font-weight: 400;
+  letter-spacing: 0em;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.work-modal-comic-credits {
+  display: none;
+}
+
+/* ── DYNAMIC BRAND-TINTED STUDIO GLOW MODAL THEME (NO BOXES) ── */
+[data-tv-modal="true"] .work-modal-root {
+  position: relative;
+}
+
+[data-tv-modal="true"] .work-modal-root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 72% 48% at 50% 8%,
+      color-mix(in srgb, var(--project-accent, #FFD269) 34%, transparent) 0%,
+      color-mix(in srgb, var(--project-accent, #FFD269) 12%, transparent) 42%,
+      transparent 78%
+    ),
+    radial-gradient(ellipse at center, #121218 0%, #09090D 100%);
+}
+
+[data-tv-modal="true"] .work-modal-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 12px 16px 32px !important;
+  margin-bottom: 36px !important;
+  gap: 24px !important;
+}
+
+[data-tv-modal="true"] .work-modal-title {
+  justify-content: center !important;
+  text-align: center !important;
+  font-family: 'Dela Gothic One', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.5rem, 6vw, 5.2rem) !important;
+  line-height: 1.06 !important;
+  color: #E7CE8A !important;
+  letter-spacing: -0.02em !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+[data-tv-modal="true"] .work-modal-pills {
+  display: none !important;
+}
+
+[data-tv-modal="true"] .work-modal-challenge,
+[data-tv-modal="true"] .work-modal-approach {
+  max-width: 740px;
+  width: 100%;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+[data-tv-modal="true"] .work-modal-challenge,
+[data-tv-modal="true"] .work-modal-challenge *,
+[data-tv-modal="true"] .work-modal-approach,
+[data-tv-modal="true"] .work-modal-approach *,
+[data-tv-modal="true"] .work-modal-body-text {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  color: #FFF7E6 !important;
+  text-align: center !important;
+  text-transform: none !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.3rem, 2vw, 1.75rem) !important;
+  line-height: 1.38 !important;
+  letter-spacing: 0em !important;
+  hyphens: none !important;
+  text-shadow: none !important;
+}
+
+[data-tv-modal="true"] .work-modal-approach,
+[data-tv-modal="true"] .work-modal-approach * {
+  opacity: 0.9;
+  font-size: clamp(1.18rem, 1.7vw, 1.5rem) !important;
+}
+
+[data-tv-modal="true"] .work-modal-comic-credits {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 14px;
+}
+
+[data-tv-modal="true"] .comic-credit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-tv-modal="true"] .comic-credit-label {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem) !important;
+  color: #FFD269 !important;
+  line-height: 1.05;
+  text-shadow: none;
+}
+
+[data-tv-modal="true"] .comic-credit-value {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem) !important;
+  color: #FFF7E6 !important;
+  letter-spacing: 0.04em !important;
+  text-shadow: none;
+}
+
+[data-tv-modal="true"] .work-modal-grid {
+  gap: 20px;
+}
+
+[data-tv-modal="true"] .work-modal-bento-item {
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+[data-tv-modal="true"] .work-modal-bento-item img,
+[data-tv-modal="true"] .work-modal-bento-item video {
+  filter: blur(0.45px) contrast(1.04) saturate(1.06);
+  transition: filter 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-tv-modal="true"] .work-modal-bento-item:hover img,
+[data-tv-modal="true"] .work-modal-bento-item:hover video {
+  filter: blur(0px) contrast(1.02) saturate(1.02);
+}

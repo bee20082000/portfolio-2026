@@ -60,6 +60,14 @@ const AboutBento = memo(forwardRef(({ className, style, id, activeTab }, ref) =>
       return;
     }
 
+    if (containerRef.current) {
+      gsap.set(containerRef.current, {
+        visibility: 'visible',
+        pointerEvents: 'auto',
+        opacity: 1,
+      });
+    }
+
     window.lenis?.scrollTo?.(0, { immediate: true });
     window.lenis?.stop?.();
     window.scrollTo(0, 0);
@@ -298,7 +306,14 @@ const AboutBento = memo(forwardRef(({ className, style, id, activeTab }, ref) =>
   const prevTabRef = useRef(activeTab);
   useEffect(() => {
     if (prevTabRef.current === 'about' && activeTab !== 'about') {
-      triggerExit();
+      if (containerRef.current) {
+        containerRef.current.style.pointerEvents = 'none';
+      }
+      triggerExit(() => {
+        if (containerRef.current) {
+          gsap.set(containerRef.current, { visibility: 'hidden', pointerEvents: 'none' });
+        }
+      });
     }
     prevTabRef.current = activeTab;
   }, [activeTab, triggerExit]);

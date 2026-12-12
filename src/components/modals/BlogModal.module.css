@@ -1,3 +1,35 @@
+/* ── Single GPU-Composited Modal Shell (zero multi-layer desync on open/exit) ─ */
+.modal-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ── Micro-Scroll Progress Bar ─────────────────────────────── */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 10002;
+  background: rgba(17, 17, 17, 0.06);
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--text, #111111);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
 .blog-overlay {
   position: fixed;
   inset: 0;
@@ -8,8 +40,10 @@
   overflow-x: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  opacity: 0;
+  opacity: 1;
   pointer-events: auto;
+  contain: layout style paint;
+  will-change: opacity;
 }
 
 /* Custom premium scrollbar for vertical blog modal overlay */
@@ -39,6 +73,100 @@
   background: #13131a;
 }
 
+/* ── RETRO COMIC SATIN BLUE SPOTLIGHT MODAL THEME (NO BOXES) ── */
+.tv-progress-track {
+  height: 4px;
+  background: rgba(255, 246, 224, 0.12);
+}
+
+.tv-progress-fill {
+  background: linear-gradient(90deg, #FFC233 0%, #FFF6E0 55%, #A0FF81 100%);
+}
+
+.tv-blog-overlay {
+  background-color: #0B0B0F !important;
+  background-image: none !important;
+  color: #FFF7E6;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.tv-blog-overlay .blog-body {
+  padding-top: 44px;
+}
+
+/* ── FIXED CRT FILTER OVERLAY FOR TV MODAL ─────────────────── */
+.tv-crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tv-crt-grain {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  animation: modalGrainShift 0.24s steps(4) infinite;
+}
+
+@keyframes modalGrainShift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-4%, 3%); }
+  50% { transform: translate(3%, -4%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(2%, 4%); }
+}
+
+.tv-crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+}
+
+.tv-crt-glitch-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 229, 255, 0.06) 35%,
+    rgba(255, 72, 176, 0.09) 55%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  animation: modalGlitchSweep 6.5s linear infinite;
+}
+
+@keyframes modalGlitchSweep {
+  0% { transform: translate3d(0, -14vh, 0); opacity: 0; }
+  8% { opacity: 0.85; }
+  50% { opacity: 0.35; }
+  92% { opacity: 0.8; }
+  100% { transform: translate3d(0, 114vh, 0); opacity: 0; }
+}
+
+.tv-crt-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.48) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 25%);
+}
+
 /* Vertical Scrolling Body Container */
 .blog-body {
   max-width: 90%;
@@ -50,6 +178,8 @@
   flex-direction: column;
   gap: 48px;
   -webkit-overflow-scrolling: touch;
+  will-change: transform, opacity;
+  transform: translateZ(0);
 }
 
 /* Individual Stacked Panels */

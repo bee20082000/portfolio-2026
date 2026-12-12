@@ -1,45 +1,202 @@
-/* ── Loading Overlay ─────────────────────────────────────────────────────── */
+/* ── Transparent POV Cigarette Overlay Over Dim Dark 3D Room ───────────────── */
 .loading-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.72) 100%);
   overflow: hidden;
   contain: layout;
-  will-change: transform;
+  will-change: opacity;
+  font-family: 'Courier New', Courier, monospace;
 }
 
-.loading-inner {
+.smoke-canvas {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100vw;
-  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
 }
 
-/* ── The Counter UI ──────────────────────────────────────────────────────── */
-.counter-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #111111;
-  font-family: 'Pardon 4x4', monospace;
-  font-size: 1.25rem; /* Make it small, matching the "About" and "Contact" text */
-  line-height: 1;
+.loading-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.14;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='lg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lg)'/%3E%3C/svg%3E");
+  background-size: 130px 130px;
 }
 
-.counter-number {
-  /* tabular-nums forces monospaced digits, preventing layout jitter as numbers change */
+@keyframes crtGrainJitter {
+  0% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(-1.5%, 1%, 0); }
+  66% { transform: translate3d(1.5%, -1%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.loading-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.28) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+}
+
+.loading-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.96);
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.9) 100%);
+}
+
+/* ── Top Minimal Noir Broadcast OSD ──────────────────────────────────────── */
+.crt-osd-top {
+  position: absolute;
+  top: clamp(20px, 3.5vh, 36px);
+  left: clamp(22px, 4vw, 48px);
+  right: clamp(22px, 4vw, 48px);
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  pointer-events: none;
+}
+
+.osd-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 247, 230, 0.8);
+}
+
+.osd-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5722;
+  box-shadow: 0 0 10px rgba(255, 87, 34, 0.9);
+  animation: blinkStep 1s steps(2) infinite;
+}
+
+.osd-ch {
+  color: #e4cb84;
+  text-shadow: 0 0 10px rgba(228, 203, 132, 0.45);
+}
+
+@keyframes blinkStep {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+/* ── Bottom Minimal Ember Bar + "TURN ON THE TV" Button ──────────────────── */
+.bottom-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(40px, 8vh, 84px);
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
+  will-change: transform, opacity;
+}
+
+.ember-loader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(320px, 82vw);
+}
+
+.ember-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 247, 230, 0.12);
+  border: 1px solid rgba(228, 203, 132, 0.35);
+  overflow: hidden;
+}
+
+.ember-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #ff4d1a 0%, #ff9436 55%, #e4cb84 100%);
+  box-shadow: 0 0 12px rgba(255, 96, 36, 0.75);
+}
+
+.ember-pct {
+  font-family: 'Dela Gothic One', monospace;
+  font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
-  /* reserving space for 3 digits (100) so it stays perfectly centered */
-  min-width: 2.8em; 
-  text-align: center; /* Center aligned */
-  letter-spacing: -0.05em;
-  user-select: none;
-  will-change: transform, filter, opacity; /* optimization for the creative jump effect */
+  color: #e4cb84;
+  min-width: 3.2em;
+  text-align: right;
+}
+
+.enter-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fadeRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-btn {
+  padding: 14px 34px;
+  background: rgba(9, 13, 24, 0.9);
+  border: 2px solid #e4cb84;
+  border-radius: 3px;
+  box-shadow:
+    5px 5px 0 rgba(2, 4, 10, 0.98),
+    0 0 24px rgba(228, 203, 132, 0.22);
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e4cb84;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.enter-btn:hover {
+  background: #e4cb84;
+  color: #060912;
+  transform: translateY(-2px);
+  box-shadow:
+    6px 7px 0 rgba(2, 4, 10, 0.98),
+    0 0 28px rgba(228, 203, 132, 0.55);
+}
+
+.enter-btn:active {
+  transform: translateY(1px);
+  box-shadow: 2px 2px 0 rgba(2, 4, 10, 0.98);
+}
+
+.enter-hint {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: rgba(255, 247, 230, 0.62);
+  animation: blinkStep 1.2s steps(2) infinite;
 }

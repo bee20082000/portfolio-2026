@@ -105,6 +105,79 @@
   transform: none !important;
 }
 
+/* ── PLACEHOLDER COVER (PENDING NEW PROJECT ASSETS) ─────────── */
+.placeholder-cover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.placeholder-title {
+  font-family: 'Maroni Condensed', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.placeholder-badge {
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.02em;
+}
+
+/* ── SURFACE CARD METADATA (ALWAYS-VISIBLE CATEGORY & YEAR) ─── */
+.card-meta {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.meta-pill,
+.meta-year {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0em;
+  color: #111111;
+  background: #A0FF81;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  white-space: nowrap;
+}
+
+.meta-year {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-item:hover .card-meta {
+  transform: translateY(-2px);
+}
+
 /* ── HOVER OVERLAY: BIG MIDDLE TITLE ONLY ────────────────────── */
 .card-overlay {
   position: absolute;

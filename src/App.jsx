@@ -5,11 +5,11 @@ import Cursor from './components/ui/Cursor'
 import HomeGrid from './components/home/HomeGrid'
 import LoadingScreen from './components/ui/LoadingScreen'
 import MobileBlocker from './components/layout/MobileBlocker'
-import useSmoothScroll from './hooks/useSmoothScroll'
 import { audioManager } from './utils/audio'
 import styles from './App.module.css'
 
 const BlogModal = lazy(() => import('./components/modals/BlogModal'))
+const RetroTVExperience = lazy(() => import('./components/tv/RetroTVExperience'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -20,6 +20,8 @@ export default function App() {
   const [screenUnmounted,setScreenUnmounted]= useState(false)
   const [isBioOpen,      setIsBioOpen]      = useState(false)
   const [modalEverOpened,setModalEverOpened]= useState(false)
+  const [isClosingModal, setIsClosingModal] = useState(false)
+  const [isTVMode,       setIsTVMode]       = useState(true)
 
   // Track if a project modal has ever been opened to defer bundle loading
   useEffect(() => {
@@ -71,25 +73,43 @@ export default function App() {
     return () => window.removeEventListener('click', onClick)
   }, [])
 
-  const isScrollLocked = isBioOpen || activeTab === 'home' || !!activeCase
-  // ── Global smooth scroll (starts only after the page is revealed) ──
-  const lenisRef = useSmoothScroll({ enabled: loaded, isLocked: isScrollLocked })
-
-  // Lock body scroll when modal is open, and refresh ScrollTrigger on close
+  // Lock body scroll when modal is open; defer ScrollTrigger refresh in Minimal mode only
+  // so closing a modal never causes a synchronous layout reflow on the exit animation frame.
   useEffect(() => {
     if (activeCase) {
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.overflow = ''
-      ScrollTrigger.refresh()
+      if (!isTVMode) {
+        const refresh = () => ScrollTrigger.refresh()
+        if (typeof requestIdleCallback === 'function') {
+          const id = requestIdleCallback(refresh, { timeout: 250 })
+          return () => cancelIdleCallback(id)
+        }
+        const t = setTimeout(refresh, 120)
+        return () => clearTimeout(t)
+      }
     }
-  }, [activeCase])
+  }, [activeCase, isTVMode])
 
   // Bio scroll-lock events dispatched from HeroTile
   useEffect(() => {
     const handler = (e) => setIsBioOpen(!!e.detail)
     window.addEventListener('toggleBioScrollLock', handler)
     return () => window.removeEventListener('toggleBioScrollLock', handler)
+  }, [])
+
+  // Toggle Analog TV Mode from topbar
+  useEffect(() => {
+    const handler = (e) => {
+      if (typeof e.detail === 'boolean') {
+        setIsTVMode(e.detail)
+      } else {
+        setIsTVMode((prev) => !prev)
+      }
+    }
+    window.addEventListener('toggleTVMode', handler)
+    return () => window.removeEventListener('toggleTVMode', handler)
   }, [])
 
   // Tab-switch events dispatched from child components
@@ -114,22 +134,54 @@ export default function App() {
           onDone={()   => setScreenUnmounted(true)}
         />
       )}
-      {loaded && <Cursor key="cursor-v2" />}
+      <Cursor key="cursor-v2" />
 
       <div
         className={`${styles['page-wrapper']} ${loaded ? styles['page-visible'] : styles['page-hidden']}`}
         data-page-wrapper
+        style={isTVMode ? { visibility: 'hidden', pointerEvents: 'none' } : undefined}
       >
         <div className={isBioOpen ? 'bio-active' : ''}>
           <div className={styles['page-content']}>
-            <HomeGrid onSelect={setActiveCase} loaded={loaded} introReady={screenUnmounted} activeTab={activeTab} activeCase={activeCase} />
+            {/* PERF: the Minimal page is NOT mounted while the 3D TV experience is active, so its carousel videos,
+                ScrollTriggers and GSAP tweens never burn CPU/GPU invisibly behind the WebGL canvas. */}
+            {!isTVMode && (
+              <HomeGrid onSelect={setActiveCase} loaded={loaded} introReady={screenUnmounted} activeTab={activeTab} activeCase={activeCase} />
+            )}
           </div>
         </div>
       </div>
 
+      {isTVMode && (
+        <Suspense fallback={null}>
+          <RetroTVExperience
+            onSelectProject={(id) => {
+              setIsClosingModal(false)
+              setActiveCase(id)
+            }}
+            onOpenAbout={() => {
+              setIsTVMode(false)
+              setActiveTab('about')
+            }}
+            onExitTV={() => setIsTVMode(false)}
+            activeCase={activeCase}
+            isClosingModal={isClosingModal}
+            introReady={loaded}
+          />
+        </Suspense>
+      )}
+
       {modalEverOpened && (
         <Suspense fallback={null}>
-          <BlogModal activeCase={activeCase} onClose={() => setActiveCase(null)} />
+          <BlogModal
+            activeCase={activeCase}
+            isTVMode={isTVMode}
+            onCloseStart={() => setIsClosingModal(true)}
+            onClose={() => {
+              setActiveCase(null)
+              setIsClosingModal(false)
+            }}
+          />
         </Suspense>
       )}
     </>
